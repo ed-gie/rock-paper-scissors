@@ -56,25 +56,51 @@ function playRound(computerChoice, humanChoice) {
 }
 
 const div = document.querySelector("div");
+const hScore = document.querySelector(".hScore");
+const cScore = document.querySelector(".cScore");
+const winner = document.querySelector(".winner");
+
+let gameOver = false;
 
 div.addEventListener("click", function(event) {
 
     let playerChoice = "";
     let target = event.target;
 
-    if (target.classList.contains("rock")) {
-        playerChoice = "rock";
-    }
-    else if (target.classList.contains("paper")) {
-        playerChoice = "paper";
-    }
-    else if (target.classList.contains("scissors")) {
-        playerChoice = "scissors";
-    }
+    if (gameOver === false) {
 
-    playRound(getComputerChoice(), playerChoice);
+        if (target.classList.contains("rock")) {
+            playerChoice = "rock";
+        }
+        else if (target.classList.contains("paper")) {
+            playerChoice = "paper";
+        }
+        else if (target.classList.contains("scissors")) {
+            playerChoice = "scissors";
+        }
+
+        playRound(getComputerChoice(), playerChoice);
+        hScore.textContent = `Human Score: ${humanScore}`;
+        cScore.textContent = `Computer Score: ${computerScore}`;
+        
+        if (humanScore === 5) {
+            winner.textContent = "Player wins!";
+            gameOver = true;
+        }
+        else if (computerScore === 5) {
+            winner.textContent = "Computer wins!";
+            gameOver = true;
+        }
+    }
 })
 
+
+
+/* p elements to keep player and computer score
+change textContent depending on the score */
+
+/* if statement to determine if either reaches 5 points
+*/
 
 
 
