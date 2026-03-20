@@ -93,23 +93,3 @@ div.addEventListener("click", function(event) {
         }
     }
 })
-
-
-
-/* p elements to keep player and computer score
-change textContent depending on the score */
-
-/* if statement to determine if either reaches 5 points
-*/
-
-
-
-// Plays a game of 5 rounds
-// function playGame() {
-//     for (let i = 0; i < 5; i++) {
-//         playRound(getComputerChoice(), getHumanChoice());
-//     }
-//     console.log(`Score: Player ${humanScore} Computer ${computerScore}`);
-// }
-
-// playGame();
